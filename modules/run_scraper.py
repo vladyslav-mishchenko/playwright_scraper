@@ -5,6 +5,8 @@ from steps.step_2_input_search import fill_search_form
 from steps.step_3_submit_search import click_search_button
 from steps.step_4_search_result import open_search_result
 from steps.step_5_parsing import parsing_data
+from steps.step_6_save_data import save_to_db
+from steps.step_7_read_data import print_from_db
 
 
 def main():
@@ -25,7 +27,11 @@ def main():
         load_homepage(page, url)
 
         # step 2: search form
-        text = "Apple iPhone 15 128GB Black"
+        # text = "Apple iPhone 15 128GB Black"
+        # text = "Мобільний телефон Samsung Galaxy"
+        # text = "Мобільний телефон OnePlus"
+        # text = "Мобільний телефон Motorola Edge"
+        text = "Мобільний телефон realme"
         fill_search_form(page, text)
 
         # step 3: submit search
@@ -36,7 +42,12 @@ def main():
 
         # step 5: parsing data
         data = parsing_data(page)
-        print(data)
+
+        # step 6: save
+        save_to_db(data)
+
+        # step 7: print
+        print_from_db()
 
         input("Press Enter to close the browser...")
         browser.close()
