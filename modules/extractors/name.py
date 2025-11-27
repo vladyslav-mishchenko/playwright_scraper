@@ -2,7 +2,7 @@ from typing import Optional
 from playwright.sync_api import Page, ElementHandle
 
 
-def extract_name(page: Page, container: ElementHandle) -> Optional[str]:
+def extract_name(page: Page, container: ElementHandle) -> str | None:
     element_xpath = (
         "xpath=("
         "//*[contains(@class,'main-right-block')]"

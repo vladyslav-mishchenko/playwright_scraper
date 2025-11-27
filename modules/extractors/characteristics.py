@@ -2,7 +2,7 @@ from typing import Optional
 from playwright.sync_api import Page, ElementHandle
 
 
-def extract_characteristics(page: Page, container: ElementHandle) -> Optional[dict]:
+def extract_characteristics(page: Page, container: ElementHandle) -> dict | None:
     characteristics = {}
 
     items = container.query_selector_all("xpath=//div[@class='br-pr-chr-item']")

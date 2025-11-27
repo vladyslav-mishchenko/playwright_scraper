@@ -1,8 +1,7 @@
-from typing import Optional
 from playwright.sync_api import Page, ElementHandle
 
 
-def extract_display_resolution(page: Page, container: ElementHandle) -> Optional[str]:
+def extract_display_resolution(page: Page, container: ElementHandle) -> str | None:
     element_xpath = (
         "xpath=("
         "//div[@class='br-pr-chr-item'][.//h3[text()='Дисплей']]"

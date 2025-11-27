@@ -1,8 +1,7 @@
-from typing import Optional
 from playwright.sync_api import Page, ElementHandle
 
 
-def extract_image_paths(page: Page, container: ElementHandle) -> Optional[list]:
+def extract_image_paths(page: Page, container: ElementHandle) -> list | None:
     element_xpath = (
         "xpath=(" "//div[@class='slick-track']" "//img[@class='br-main-img']" ")"
     )

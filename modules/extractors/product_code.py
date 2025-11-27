@@ -2,7 +2,7 @@ from typing import Optional
 from playwright.sync_api import Page, ElementHandle
 
 
-def extract_product_code(page: Page, container: ElementHandle) -> Optional[str]:
+def extract_product_code(page: Page, container: ElementHandle) -> str | None:
     element_xpath = (
         "xpath=(" "//div[@id='br-pr-1']" "//*[contains(@class, 'br-pr-code-val')]" ")"
     )
